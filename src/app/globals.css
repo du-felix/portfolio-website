@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   A deliberately tiny palette: near-black, bone white, one signal colour.
+   Everything else is opacity on those three.
+   ========================================================================== */
+@theme {
+  --color-void: #07080a;
+  --color-ink: #0d0f13;
+  --color-bone: #edeef0;
+  --color-dim: #71767d;
+  --color-signal: #ff3b0f;
+
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", monospace;
+  --font-serif: var(--font-serif), Georgia, serif;
+
+  /* Motion: one shared easing so every transition feels like one hand made it. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+* {
+  min-width: 0;
+}
+
+html {
+  background: var(--color-void);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Scroll is driven by JS (Lenis-style smoothing is faked with CSS here to
+   avoid another dependency). `scroll-behavior` stays auto so anchor jumps
+   are handled by our own smooth-scroll helper. */
+html:has(body) {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-display);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+/* Thin, dark scrollbar so it disappears into the page. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #24272c;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34383e;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY UTILITIES
+   The site's voice: enormous tight-tracked grotesk vs. tiny wide-tracked mono.
+   ========================================================================== */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  /* 4rem floor on phones, scaling to a full-bleed 15.5vw on desktop. */
+  font-size: clamp(4rem, 15.5vw, 17rem);
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+}
+
+/* Tiny all-caps monospace label — the "instrument readout" voice. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-bone) 12%, transparent);
+}
+
+/* ==========================================================================
+   TEXTURE
+   ========================================================================== */
+
+/* Animated film grain. Sits above everything at 3% opacity; kills the flat
+   "CSS gradient" look that makes dark sites feel cheap. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: -150%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 6s steps(6) infinite;
+  will-change: transform;
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6%, 4%);
+  }
+  40% {
+    transform: translate(4%, -7%);
+  }
+  60% {
+    transform: translate(-3%, 6%);
+  }
+  80% {
+    transform: translate(7%, -3%);
+  }
+}
+
+/* Hairline blueprint grid. Faint enough to read as texture, not decoration. */
+.grid-bg {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-bone) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-bone) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 80px 80px;
+}
+
+/* Radial vignette that keeps focus centre-screen. */
+.vignette {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    transparent 0%,
+    var(--color-void) 100%
+  );
+}
+
+/* ==========================================================================
+   ANIMATION PRIMITIVES
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   ABOVE-THE-FOLD REVEALS — CSS ONLY
+   The hero uses these instead of the JS reveal components on purpose.
+   JS-driven reveals server-render their *initial* state, so the H1 would ship
+   as translateY(110%) inside an overflow-hidden box — invisible until React
+   hydrates and framer-motion mounts. The H1 is the Largest Contentful Paint
+   element, and LCP is a ranking factor, so gating it behind hydration would
+   cost the exact metric this build is optimising for. A stylesheet animation
+   starts the moment CSS parses, and `animation-fill-mode: both` means the text
+   is still there if the animation never runs at all.
+   -------------------------------------------------------------------------- */
+@keyframes rise-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  display: block;
+  overflow: hidden;
+}
+.rise > * {
+  display: block;
+  animation: rise-up 1.25s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+  will-change: transform;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-rise {
+  animation: fade-rise 1.1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-scale {
+  animation: fade-scale 1.2s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Infinite ticker. Track holds two identical copies; translating -50% loops
+   seamlessly regardless of content width. */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+
+/* Pause the ticker on hover so text stays readable. */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll affordance: a short bar that falls down its own track, forever. */
+@keyframes scroll-run {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.scroll-runner {
+  animation: scroll-run 2.2s ease-in-out infinite;
+}
+
+/* Blinking cursor / status dot. */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s var(--ease-out-expo) infinite;
+}
+
+/* Continuous rotation for the project sigils. Declared here rather than relying
+   on Tailwind's `spin` keyframes, which are only emitted when the `animate-spin`
+   utility itself is used. */
+@keyframes rotate360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sweeping scanline used under section headings — the "instrument" tell. */
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 25%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-signal),
+    transparent
+  );
+  animation: scan 4s var(--ease-out-expo) infinite;
+}
+
+/* ==========================================================================
+   INTERACTION
+   ========================================================================== */
+
+/* Hide the native cursor only where the custom one is active, and only on
+   devices that actually have a pointer. */
+@media (hover: hover) and (pointer: fine) {
+  body[data-cursor="on"],
+  body[data-cursor="on"] * {
+    cursor: none;
+  }
+}
+
+/* Link with an underline that wipes in from the left. */
+.link-wipe {
+  position: relative;
+  display: inline-block;
+}
+.link-wipe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.link-wipe:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   Everything decorative stops. The site must remain fully readable.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .grain::before {
+    animation: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .scanline::after {
+    animation: none;
+    width: 100%;
+  }
+}
+
+/* Skip link, visible only when focused. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-signal);
+  color: var(--color-void);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
