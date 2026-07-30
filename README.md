@@ -52,6 +52,20 @@ Then in the Vercel project: add `felix-du.com` as a domain, set the apex as
 primary, and let `www` 301-redirect to it (not the reverse — pick one and stick
 with it, or the ranking signal splits between two hostnames).
 
+### Why `vercel.json` exists
+
+It contains one line: `"framework": "nextjs"`.
+
+Without it, if Vercel's framework auto-detection doesn't take, the project falls
+back to the "Other" preset, whose default output directory is `public/`. The
+build then succeeds all the way through export and fails on the last step with
+`No Output Directory named "public" found`. Declaring the framework in the repo
+makes the deploy independent of the dashboard setting.
+
+Note that `output: "export"` writes to `out/`, but you should **not** set
+Output Directory to `out` in the dashboard. With the Next.js preset Vercel reads
+the build output itself; overriding it is what breaks these deploys.
+
 If you'd rather use GitHub Pages / Cloudflare Pages, the build output directory
 is `out` and there is no server-side runtime to configure.
 
