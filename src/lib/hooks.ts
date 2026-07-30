@@ -38,6 +38,12 @@ export function useTracker() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       tracker.scrollY = window.scrollY;
       tracker.scroll = max > 0 ? window.scrollY / max : 0;
+      // Hero exit runs over the first 0.85 of a viewport, independent of how
+      // long the rest of the page is.
+      tracker.hero = Math.min(
+        1,
+        window.scrollY / (window.innerHeight * 0.85 || 1),
+      );
     };
 
     const onPointer = (e: PointerEvent) => {

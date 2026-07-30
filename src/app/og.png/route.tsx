@@ -75,7 +75,7 @@ export function GET() {
             Felix Du
           </div>
           <div style={{ marginTop: 26, fontSize: 33, display: "flex" }}>
-            Computer Science @ ETH Zürich · Co-founder, CampOne GmbH
+            Computer Science @ ETH Zürich · Co-founder, Grondia
           </div>
         </div>
 

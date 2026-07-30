@@ -75,8 +75,8 @@ export function Contact() {
               */}
               <p className="max-w-sm text-sm leading-relaxed text-bone/60">
                 <span className="text-bone">Felix Du</span> — Computer Science
-                student at ETH Zürich and co-founder of CampOne GmbH, based in{" "}
-                {site.contact.location}.
+                student at ETH Zürich and co-founder of {site.company.name},
+                based in {site.contact.location}.
               </p>
               <p className="label mt-6">
                 © {year} Felix Du. Built from scratch.

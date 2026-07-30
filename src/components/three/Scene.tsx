@@ -19,7 +19,7 @@ function Rig({ animate }: { animate: boolean }) {
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    const s = tracker.scroll;
+    const s = tracker.hero;
 
     if (animate) {
       // Scrolling pushes the camera down and forward into the field, so the

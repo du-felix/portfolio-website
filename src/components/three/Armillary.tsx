@@ -126,8 +126,8 @@ export function Armillary({ animate = true }: { animate?: boolean }) {
     // takes over.
     group.current.position.x = baseX;
     group.current.position.y =
-      baseY + Math.sin(t * 0.5) * 0.07 - tracker.scroll * 2.2;
-    group.current.scale.setScalar(Math.max(baseScale * (1 - tracker.scroll * 0.35), 0.4));
+      baseY + Math.sin(t * 0.5) * 0.07 - tracker.hero * 2.2;
+    group.current.scale.setScalar(Math.max(baseScale * (1 - tracker.hero * 0.35), 0.4));
 
     core.current.rotation.y += d * 0.32;
     core.current.rotation.x += d * 0.14;

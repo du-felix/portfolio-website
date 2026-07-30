@@ -1,17 +1,28 @@
 /**
  * SINGLE SOURCE OF TRUTH for all site content.
  *
- * Everything the visitor reads lives here. Edit this file, nothing else,
- * to change copy. Items marked `// TODO(felix)` are placeholders that I
- * could not know — replace them before going live.
+ * Everything the visitor reads lives here. Edit this file, nothing else, to
+ * change copy. Items marked `// TODO(felix)` are things I could not verify —
+ * check them before the domain goes live.
+ *
+ * Content sourced from CV_FelixDu_microagi.pdf and the github.com/du-felix
+ * profile README. Where the two disagreed, the README won (it's newer), except
+ * where noted.
  */
 
 export const site = {
   url: "https://felix-du.com",
   name: "Felix Du",
-  // Used in <title>, the H1 sub-line, and JSON-LD `jobTitle`.
+  /** Full legal name. Used once, in the JSON-LD, for entity disambiguation. */
+  legalName: "Felix Ying Xin Du",
   role: "Computer Science @ ETH Zürich",
-  tagline: "Co-founder, hackathon winner, and builder of software that ships.",
+
+  /** The company. Referenced everywhere rather than hard-coded in components. */
+  company: {
+    name: "Grondia",
+    url: "https://grondia.com",
+    what: "the operating system for Swiss campsites",
+  },
 
   // ---------------------------------------------------------------------------
   // SEO
@@ -19,18 +30,19 @@ export const site = {
   seo: {
     title: "Felix Du — Computer Science @ ETH Zürich",
     /**
-     * ~155 chars. Leads with the exact name so Google renders the query term
-     * in bold in the SERP snippet, which measurably lifts click-through.
+     * ~155 chars, leading with the exact name so Google bolds the query term in
+     * the result snippet.
      */
     description:
-      "Felix Du is a Computer Science student at ETH Zürich and co-founder of CampOne GmbH. Winner of SwissHacks 2026, case winner at START Hack 2026.",
+      "Felix Du is a Computer Science student at ETH Zürich and co-founder of Grondia. Winner of SwissHacks 2026 and case winner at START Hack 2026.",
     keywords: [
       "Felix Du",
       "Felix Du ETH",
       "Felix Du ETH Zürich",
-      "Felix Du CampOne",
+      "Felix Du Grondia",
       "Felix Du Computer Science",
       "Felix Du SwissHacks",
+      "Felix Du START Hack",
       "Felix Du portfolio",
       "Felix Du software engineer",
     ],
@@ -38,19 +50,19 @@ export const site = {
 
   // ---------------------------------------------------------------------------
   // Contact + profiles.
-  // These feed JSON-LD `sameAs`, which is how Google links this domain to the
-  // "Felix Du" entity it already knows from LinkedIn/GitHub. Getting these
-  // right is the single highest-leverage SEO step. Delete any you don't have —
-  // do not leave a wrong URL in.
+  // `socials` feeds JSON-LD `sameAs`, which is how Google links this domain to
+  // the "Felix Du" entity it already knows from LinkedIn and GitHub. Both URLs
+  // below are confirmed from the CV.
+  //
+  // Deliberately NOT published: the phone number from the CV. A phone number on
+  // an indexed page gets scraped for spam within weeks and can't be un-published.
   // ---------------------------------------------------------------------------
   contact: {
     email: "dufelix007@gmail.com",
     location: "Zürich, Switzerland",
   },
   socials: [
-    // TODO(felix): confirm the LinkedIn slug — it must be your exact profile
-    // URL for the entity link to work.
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/felix-du/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/felix-du" },
     { label: "GitHub", href: "https://github.com/du-felix" },
     { label: "Email", href: "mailto:dufelix007@gmail.com" },
   ],
@@ -59,12 +71,10 @@ export const site = {
   // Hero
   // ---------------------------------------------------------------------------
   hero: {
-    // Rendered as one huge line each.
     lines: ["FELIX", "DU"],
-    // Small monospace data readout next to the name.
     meta: [
       ["ROLE", "CS @ ETH Zürich"],
-      ["BUILDING", "CampOne GmbH"],
+      ["BUILDING", "Grondia"],
       ["BASED", "Zürich, CH"],
       ["STATUS", "Open to collaborate"],
     ] as [string, string][],
@@ -76,8 +86,10 @@ export const site = {
   ticker: [
     "WINNER — SWISSHACKS 2026",
     "CASE WINNER — START HACK 2026",
-    "HONORABLE MENTION — START HACK ZURICH",
-    "CO-FOUNDER — CAMPONE GMBH",
+    "SCHOLAR — STUDIENSTIFTUNG DES DEUTSCHEN VOLKES",
+    "HONORABLE MENTION — START HACK TOUR ZURICH",
+    "FINALIST — BUNDESWETTBEWERB INFORMATIK",
+    "CO-FOUNDER — GRONDIA",
     "COMPUTER SCIENCE — ETH ZÜRICH",
   ],
 
@@ -86,121 +98,189 @@ export const site = {
   // ---------------------------------------------------------------------------
   about: {
     heading: "I build things that survive contact with real users.",
-    // Substantive prose matters for ranking — search engines need text to
-    // understand who this page is about. Keep it human, keep the name in it.
     body: [
-      "I'm Felix Du, a Computer Science student at ETH Zürich and co-founder of CampOne GmbH. My work sits where systems thinking meets shipping speed: I like problems that need a real architecture and a working demo in the same week.",
-      // TODO(felix): rewrite this second paragraph in your own voice. It's the
-      // most-read text on the site and the strongest SEO signal after the H1.
-      "That instinct has done well under pressure — first place at SwissHacks 2026, a case win at START Hack 2026, and an honorable mention at START Hack Zurich. Between competitions I'm building CampOne, writing a lot of TypeScript and Python, and reading more distributed-systems papers than is strictly good for me.",
+      "I'm Felix Du, a Computer Science student at ETH Zürich and co-founder of Grondia — the operating system for Swiss campsites. My work sits where systems thinking meets shipping speed: I like problems that need a real architecture and a working demo in the same week.",
+      // TODO(felix): rewrite this paragraph in your own voice if you want. It's
+      // the most-read text on the site and the strongest SEO signal after the H1.
+      "Before Grondia I came up through algorithms competitions — approximation methods for NP-hard problems, mixed-integer programming, the kind of thing that teaches you what's actually hard. That background shows up under pressure: first place at SwissHacks 2026, a case win at START Hack 2026, and an honorable mention at START Hack Tour Zurich. I'm supported by the Studienstiftung des deutschen Volkes, and I mostly write Python, Django, and TypeScript.",
     ],
     stats: [
       ["01", "Company co-founded"],
-      ["03", "Hackathon distinctions"],
-      ["∞", "Side projects in progress"],
+      ["05", "Competition distinctions"],
+      ["03", "Languages spoken"],
     ] as [string, string][],
   },
 
+  /**
+   * Technical stack, grouped. Doubles as SEO surface: these are the terms people
+   * actually search alongside a name when hiring.
+   */
+  stack: [
+    ["Languages", ["Python", "TypeScript", "C++", "Java", "SQL", "Bash"]],
+    ["Frameworks", ["Django", "React", "Next.js", "Astro", "REST / FastAPI"]],
+    ["Data", ["PostgreSQL", "MySQL", "Redis", "Data transformation"]],
+    ["Methods", ["Algorithm design", "MIP modelling", "NP-hard approximation"]],
+  ] as [string, string[]][],
+
   // ---------------------------------------------------------------------------
   // Projects — the spine of the site.
-  // `blurb` shows collapsed; `detail` + `stack` + `links` expand on click.
+  //
+  // Most of the underlying repos are private, so only projects with a genuinely
+  // public URL carry a link. A 404 on a portfolio is worse than no link.
   // ---------------------------------------------------------------------------
   projects: [
     {
-      id: "campone",
-      title: "CampOne",
-      // TODO(felix): confirm this one-liner describes CampOne accurately.
-      blurb: "Software company I co-founded, built and run out of Zürich.",
-      year: "2025 —",
+      id: "grondia",
+      title: "Grondia",
+      blurb: "The operating system for Swiss campsites.",
+      year: "2026 —",
       role: "Co-founder",
-      // TODO(felix): 2–4 sentences. What does CampOne do, for whom, and what
-      // did *you* personally own? Specifics beat adjectives.
       detail:
-        "CampOne GmbH is the company I co-founded and where most of my engineering time goes. I own the technical side: architecture, the production stack, and the decisions that are expensive to reverse.",
-      stack: ["TypeScript", "React", "Python", "PostgreSQL"], // TODO(felix): real stack
-      links: [{ label: "campone.ch", href: "https://campone.ch" }], // TODO(felix): real URL
+        "Grondia is a full property management system for campgrounds — bookings, billing, and guest management — that I co-founded and run out of Zürich. I own the technical side: the architecture, the production Django and React stack, and the decisions that are expensive to reverse. In production today with paying Swiss campsites.",
+      stack: ["Python", "Django", "PostgreSQL", "React", "TypeScript"],
+      links: [{ label: "grondia.com", href: "https://grondia.com" }],
       accent: true,
     },
     {
-      id: "swisshacks-2026",
-      title: "SwissHacks 2026",
-      blurb: "First place, overall winner.",
+      id: "zetlar",
+      title: "Zetlar",
+      blurb: "Winner, SwissHacks 2026.",
       year: "2026",
       role: "Winner",
-      // TODO(felix): what did you build, what was the challenge, what made it win?
+      // TODO(felix): your README says "invoice refactoring" — I've written
+      // "financing" as the neutral reading. Correct this to whichever term you
+      // actually used (factoring? refinancing?), since it's a term of art.
       detail:
-        "Our team took first place at SwissHacks 2026. Built end-to-end over the hackathon weekend and judged against the full field.",
-      stack: [], // TODO(felix)
+        "A rail for financing invoices on the XRP Ledger, turning trade receivables into a new institutional asset class. We structured them into a bond-like risk profile, with the senior tranche returning 8% per annum. First place overall at SwissHacks 2026.",
+      stack: ["Python", "XRP Ledger"],
       links: [],
       accent: false,
     },
     {
-      id: "start-hack-2026",
-      title: "START Hack 2026",
-      blurb: "Case winner.",
+      id: "epa-flow",
+      title: "EPA FLOW",
+      blurb: "Case winner, START Hack 2026 — top 7 of 176 teams.",
       year: "2026",
-      role: "Case winner",
-      // TODO(felix): which company's case? What was the brief and your solution?
+      role: "Case Winner",
       detail:
-        "Won our case track at START Hack 2026 in St. Gallen, one of Europe's largest student hackathons.",
-      stack: [], // TODO(felix)
+        "A medical data migration tool built directly into the value chain of our case partner, ePA-CC GmbH. It transforms messy clinical and patient records into their database format, collapsing a twelve-hour migration into ten minutes. Won our case at START Hack 2026, Switzerland's largest hackathon, and placed top 7 of 176 teams.",
+      stack: ["Python", "PostgreSQL", "Data transformation"],
       links: [],
       accent: false,
     },
     {
-      id: "start-hack-zurich",
-      title: "START Hack Zurich",
-      blurb: "Honorable mention.",
-      year: "2025",
-      role: "Honorable mention",
-      // TODO(felix): confirm the year, then describe the build.
+      id: "six-ground-truth",
+      title: "SIX Ground Truth",
+      blurb: "Honorable mention, START Hack Tour Zurich 2026.",
+      year: "2026",
+      role: "Honorable Mention",
       detail:
-        "Recognised with an honorable mention for our submission at START Hack Zurich.",
-      stack: [], // TODO(felix)
+        "A company brain for SIX Financial Information: a structured data layer sitting beneath the NLP stack to eliminate hallucination and context-window dilution, and to make every answer traceable to the exact word in its source document. Earned an honorable mention and an invitation to pitch to SIX management and stakeholders.",
+      stack: ["Python", "Retrieval", "NLP"],
       links: [],
       accent: false,
     },
-    // TODO(felix): add your own side projects here — the more real technical
-    // work on this page, the better it ranks and the better it reads.
+    {
+      id: "parley",
+      title: "Parley",
+      blurb: "Voice agents that negotiate B2B purchases — and close them.",
+      year: "2026",
+      role: "Building",
+      detail:
+        "Voice agents for phone-priced commerce. A buyer states what they need, Parley calls suppliers in parallel, negotiates, and returns a binding structured quote that can take a deposit on the spot. Plenty of systems can hold the conversation; the interesting part is closing the loop through to money moving.",
+      stack: ["Python", "TypeScript", "Next.js", "Voice"],
+      links: [{ label: "Live demo", href: "https://hacknation-kappa.vercel.app" }],
+      accent: false,
+    },
+    {
+      id: "np-hard",
+      title: "NP-Hard Approximation",
+      blurb: "Finalist, German National Computer Science Competition.",
+      year: "2025",
+      role: "Top 29 in Germany",
+      detail:
+        "Approximation algorithms for NP-hard packing problems, modelled as mixed-integer programs. Placed top 29 in Germany in the 42nd Bundeswettbewerb Informatik, and submitted the work as my Abitur research project (besondere Lernleistung).",
+      stack: ["C++", "Python", "MIP modelling"],
+      links: [
+        { label: "Write-up", href: "https://github.com/du-felix/bell" },
+        { label: "Round 2 code", href: "https://github.com/du-felix/runde2" },
+      ],
+      accent: false,
+    },
   ],
 
   // ---------------------------------------------------------------------------
-  // Awards / timeline. Mirrors the projects but reads as a CV.
+  // Recognition ledger. Reverse chronological.
   // ---------------------------------------------------------------------------
   awards: [
     {
       year: "2026",
       title: "Winner",
       event: "SwissHacks 2026",
-      note: "First place overall",
+      note: "First place overall — Zetlar",
     },
     {
       year: "2026",
       title: "Case Winner",
       event: "START Hack 2026",
-      note: "St. Gallen, Switzerland",
+      note: "Top 7 of 176 teams — St. Gallen",
     },
     {
-      year: "2025",
+      year: "2026",
       title: "Honorable Mention",
-      event: "START Hack Zurich",
-      note: "Zürich, Switzerland",
+      event: "START Hack Tour Zurich",
+      note: "SIX Financial Information — Zürich",
+    },
+    {
+      // TODO(felix): confirm your year of admission to the Studienstiftung.
+      year: "2026",
+      title: "Scholar",
+      event: "Studienstiftung des deutschen Volkes",
+      note: "German National Academic Foundation",
     },
     {
       year: "2025",
-      title: "Co-founder",
-      event: "CampOne GmbH",
-      note: "Zürich, Switzerland",
+      title: "Finalist",
+      event: "Bundeswettbewerb Informatik",
+      note: "Top 29 in Germany — 42nd edition",
+    },
+    {
+      year: "2025",
+      title: "Winner",
+      event: "German Team Algorithm Competition",
+      // TODO(felix): add the official competition name and a one-line detail.
+      note: "National team round",
     },
   ],
 
-  education: {
-    school: "ETH Zürich",
-    degree: "BSc Computer Science",
-    // TODO(felix): correct these dates.
-    period: "2024 — 2027",
-    note: "Swiss Federal Institute of Technology, Zürich",
+  education: [
+    {
+      degree: "BSc Computer Science",
+      school: "ETH Zürich",
+      period: "2025 — 2028",
+      note: "Swiss Federal Institute of Technology",
+    },
+    {
+      degree: "Abitur — grade 1.1",
+      school: "Sankt Afra",
+      period: "2021 — 2025",
+      note: "Saxon state boarding school for highly gifted students",
+    },
+  ],
+
+  /** Called out separately from `awards` because it's a standing fellowship. */
+  fellowship: {
+    name: "Studienstiftung des deutschen Volkes",
+    // "German National Academic Foundation" is the English name Wikidata uses
+    // for this body (Q283181), so it's the version most likely to be recognised.
+    note: "German National Academic Foundation — admitted by nomination and multi-stage selection",
   },
+
+  languages: [
+    ["German", "Native — C2"],
+    ["English", "Business fluent — C1"],
+    ["Chinese", "Conversational — B1/B2"],
+  ] as [string, string][],
 
   contactSection: {
     heading: "Let's build something.",

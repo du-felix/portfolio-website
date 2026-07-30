@@ -209,7 +209,7 @@ function Row({
    ========================================================================== */
 export function Projects() {
   // The first project opens by default: an accordion that starts fully closed
-  // reads as an empty page, and CampOne is the thing worth leading with.
+  // reads as an empty page, and Grondia is the thing worth leading with.
   const [openId, setOpenId] = useState<string | null>(site.projects[0].id);
 
   return (

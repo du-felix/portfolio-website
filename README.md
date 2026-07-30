@@ -1,6 +1,6 @@
 # felix-du.com
 
-Personal site for Felix Du — Computer Science @ ETH Zürich, co-founder of CampOne GmbH.
+Personal site for Felix Du — Computer Science @ ETH Zürich, co-founder of Grondia.
 
 Static Next.js site. Near-black Swiss-brutalist layout, a WebGL point-cloud
 terrain with a radar sweep, and an SEO setup aimed at ranking this domain above
@@ -21,21 +21,40 @@ npm run serve   # preview the built ./out locally
 You should never need to touch a component to change text, add a project, or fix
 a date.
 
-Search that file for `TODO(felix)` — those are the things I couldn't know and
-that are currently placeholder prose. In rough priority order:
+Content was pulled from `CV_FelixDu_microagi.pdf` and the
+[github.com/du-felix](https://github.com/du-felix) profile README. Where the two
+disagreed the README won, since it's newer — that's where the company name
+Grondia comes from, along with the real detail on Zetlar, EPA FLOW and SIX
+Ground Truth.
+
+Search the file for `TODO(felix)`. What's left:
 
 | Priority | What | Why it matters |
 | --- | --- | --- |
-| 1 | `socials` — confirm the LinkedIn URL | Feeds JSON-LD `sameAs`. This is the single highest-leverage SEO field on the site (see below). A wrong URL is worse than none — delete rather than guess. |
-| 2 | `projects[].detail` for the three hackathons | Right now they only restate the award. What you actually built is the most interesting text on the page and the main thing that makes it rank for anything beyond your name. |
-| 3 | `projects[0]` (CampOne) — confirm blurb, detail, stack, URL | The lead project. `links[0].href` currently guesses `campone.ch`. |
-| 4 | `about.body[1]` | Rewrite in your own voice. |
-| 5 | `education.period`, `awards[].year` | I guessed the years. |
-| 6 | Add your own side projects to `projects` | More real technical work = more to rank for. |
+| 1 | Zetlar: your README says "invoice **refactoring**" | I wrote "financing" as the neutral reading, but this is a term of art and I'd rather not guess between factoring / refinancing / something else. |
+| 2 | Studienstiftung — year of admission | Currently 2026, guessed. It shows in the recognition ledger. |
+| 3 | "German Team Algorithm Competition" — official name | The CV gave no detail beyond the title, so the ledger note is thin. |
+| 4 | `about.body[1]` | Rewrite in your own voice if you like. It's the most-read prose on the site. |
+| 5 | Add more projects | `parley`, `cmail`, `stfd-studio`, `4digit` and `rmp` are all real work that isn't on the site yet. |
 
 Adding a project is just another object in the `projects` array — the row, the
 expand panel, the generated glyph, and the JSON-LD entry all follow
 automatically.
+
+**Two deliberate omissions.** Both are one-line changes if you disagree:
+
+- **No revenue figures.** The CV has 80k ARR and a 130–150k projection, and the
+  GitHub README has a 1M target. A public page is cached and scraped, the numbers
+  are partly your co-founder's and customers' business, and projections age
+  badly. `projects[0].detail` describes traction qualitatively instead.
+- **No phone number**, though the CV has one. A phone number on an indexed page
+  gets harvested for spam and can't be un-published.
+
+**One thing I removed:** the JSON-LD previously claimed `nationality: Switzerland`,
+which the CV contradicts (native German, Abitur in Saxony, German national
+competitions, Studienstiftung). Rather than swap in a guess I dropped the field —
+`address` still says Zürich. Add `nationality` back to
+[`src/lib/schema.ts`](src/lib/schema.ts) if you want it stated.
 
 ---
 
@@ -80,7 +99,7 @@ best-connected statement of that same entity. What's already built:
 
 - **JSON-LD `Person` + `ProfilePage` + `WebSite` graph**
   ([`src/lib/schema.ts`](src/lib/schema.ts)) with a stable `@id`, `alumniOf` ETH
-  Zürich linked to Wikipedia, `worksFor` CampOne, and every award. Inlined into
+  Zürich linked to Wikipedia, `worksFor` Grondia, and every award. Inlined into
   the server HTML, so crawlers get it without running JavaScript.
 - **`mainEntity`** on the page node — states that this page *is* the person,
   rather than merely mentioning them.

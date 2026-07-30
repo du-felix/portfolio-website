@@ -277,11 +277,11 @@ export function PointField({
       return;
     }
     u.uTime.value += Math.min(delta, 0.05);
-    u.uScroll.value = tracker.scroll;
+    u.uScroll.value = tracker.hero;
     u.uPointer.value.set(tracker.smoothPointer.x, tracker.smoothPointer.y);
     // The terrain calms as the visitor scrolls into the text, so it never
     // competes with the content it sits behind.
-    u.uAmplitude.value = 1 - tracker.scroll * 0.45;
+    u.uAmplitude.value = 1 - tracker.hero * 0.45;
     // Intro: the field rises out of a flat plane over ~1.4s.
     u.uReveal.value = Math.min(1, u.uReveal.value + delta * 0.7);
   });

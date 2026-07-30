@@ -56,7 +56,7 @@ export function SceneMount() {
       const el = wrap.current;
       if (el) {
         // Full strength through the hero, easing to a faint ambience below it.
-        const o = Math.max(0.06, 1 - tracker.scroll * 3.4);
+        const o = Math.max(0, 1 - tracker.hero * 1.15);
         el.style.opacity = String(o);
         el.style.visibility = o <= 0.07 ? "hidden" : "visible";
       }

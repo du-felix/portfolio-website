@@ -9,6 +9,15 @@
 export const tracker = {
   /** Scroll progress through the whole document, 0 → 1. */
   scroll: 0,
+  /**
+   * Scroll progress through the *first viewport*, 0 → 1.
+   *
+   * Everything hero-scene-related keys off this rather than `scroll`, because
+   * `scroll` is a fraction of total document height — so adding content further
+   * down the page silently slows the hero's exit animation and leaves the 3D
+   * lingering behind the text. This stays correct at any page length.
+   */
+  hero: 0,
   /** Raw scroll offset in px. */
   scrollY: 0,
   /** Pointer in normalised device coords, -1 → 1 on both axes. */

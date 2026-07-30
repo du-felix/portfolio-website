@@ -168,8 +168,10 @@ export function Hero() {
         >
           <span className="font-serif italic text-bone">Computer Science</span>{" "}
           at ETH Zürich. Co-founder of{" "}
-          <span className="font-serif italic text-bone">CampOne GmbH</span>. I
-          build software that ships and wins.
+          <span className="font-serif italic text-bone">
+            {site.company.name}
+          </span>
+          , {site.company.what}. I build software that ships and wins.
         </p>
       </div>
 
@@ -180,7 +182,9 @@ export function Hero() {
           style={d(1.35)}
         >
           <Scramble text="CURRENTLY BUILDING" delay={1.6} />
-          <span className="mt-1 block text-bone/80">CampOne GmbH — Zürich</span>
+          <span className="mt-1 block text-bone/80">
+            {site.company.name} — Zürich
+          </span>
         </div>
 
         {/* Scroll affordance: a line that runs down its own track. */}

@@ -26,6 +26,8 @@ export function personSchema() {
     "@type": "Person",
     "@id": `${site.url}/#person`,
     name: site.name,
+    // The full legal name helps separate this Felix Du from every other one.
+    alternateName: site.legalName,
     givenName: "Felix",
     familyName: "Du",
     url: site.url,
@@ -37,30 +39,62 @@ export function personSchema() {
     sameAs: site.socials
       .filter((s) => !s.href.startsWith("mailto:"))
       .map((s) => s.href),
+    // Drawn from the real stack rather than generic buzzwords, so the terms
+    // match what someone hiring would actually search alongside the name.
     knowsAbout: [
       "Software Engineering",
       "Computer Science",
       "Web Development",
-      "Artificial Intelligence",
+      "Python",
+      "Django",
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Algorithm Design",
+      "Mixed-Integer Programming",
       "Entrepreneurship",
     ],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: site.education.school,
-      sameAs: "https://en.wikipedia.org/wiki/ETH_Zurich",
-    },
+    alumniOf: site.education.map((e) => ({
+      "@type": "CollegeOrUniversity" as const,
+      name: e.school,
+      // Wikidata URI first, then Wikipedia. Both verified to resolve — a
+      // `sameAs` pointing at a 404 is worse than omitting the field, because it
+      // asserts an identity that can't be confirmed.
+      ...(e.school === "ETH Zürich"
+        ? {
+            sameAs: [
+              "https://www.wikidata.org/wiki/Q11942",
+              "https://en.wikipedia.org/wiki/ETH_Zurich",
+            ],
+          }
+        : {}),
+    })),
     worksFor: {
       "@type": "Organization",
-      name: "CampOne GmbH",
-      // TODO(felix): point this at the real CampOne site.
-      url: "https://campone.ch",
+      name: site.company.name,
+      url: site.company.url,
+      description: `Grondia is ${site.company.what}.`,
+    },
+    // The Studienstiftung is a standing affiliation, not a one-off award, and
+    // it's a well-known German entity — a useful disambiguating signal.
+    affiliation: {
+      "@type": "Organization",
+      name: site.fellowship.name,
+      sameAs: [
+        "https://www.wikidata.org/wiki/Q283181",
+        "https://en.wikipedia.org/wiki/Studienstiftung_des_deutschen_Volkes",
+      ],
     },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Zürich",
       addressCountry: "CH",
     },
-    nationality: { "@type": "Country", name: "Switzerland" },
+    knowsLanguage: [
+      { "@type": "Language", name: "German" },
+      { "@type": "Language", name: "English" },
+      { "@type": "Language", name: "Chinese" },
+    ],
     award: site.awards.map((a) => `${a.title} — ${a.event}`),
   };
 }
