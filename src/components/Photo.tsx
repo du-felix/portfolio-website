@@ -6,11 +6,13 @@ import { useEffect, useRef, useState } from "react";
  * The site's one image treatment.
  *
  * Photographs are the only thing on this page that isn't near-black, hairline
- * and mono — dropped in raw they'd read as a different website. So every photo
- * gets the same handling:
+ * and mono. The integration is done with *framing*, not by filtering the
+ * pictures:
  *
- *   - Desaturated and slightly crushed by default, returning to full colour on
- *     hover. The page stays monochrome until you engage with it.
+ *   - Full colour, no filter. An earlier version desaturated them to protect
+ *     the monochrome palette, which was the wrong trade: these are stage shots
+ *     lit with coloured gel, and pulling the saturation out turns them grey and
+ *     muddy. The photos are the evidence — they get to look like themselves.
  *   - A hairline frame and a mono caption, so an image sits in the same grid
  *     language as the award ledger and the stack chips.
  *   - A numbered corner tick, which is what makes the set read as a contact
@@ -83,12 +85,8 @@ export function Photo({
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           onLoad={() => setLoaded(true)}
-          className="block h-full w-full object-cover transition-[filter,transform,opacity] duration-[1100ms] group-hover/photo:scale-[1.03] group-hover/photo:grayscale-0"
+          className="block h-full w-full object-cover transition-[transform,opacity] duration-[1100ms] group-hover/photo:scale-[1.03]"
           style={{
-            // Slight desaturation + contrast, not full greyscale: these are
-            // stage photos with a lot of blue light, and killing colour
-            // entirely flattens them into mud.
-            filter: "grayscale(0.72) contrast(1.06) brightness(0.92)",
             opacity: loaded ? 1 : 0,
             transitionTimingFunction: "cubic-bezier(.16,1,.3,1)",
           }}
