@@ -6,6 +6,7 @@ import { Ticker } from "@/components/Ticker";
 import { Projects } from "@/components/Projects";
 import { About } from "@/components/About";
 import { Awards } from "@/components/Awards";
+import { Archive } from "@/components/Archive";
 import { Contact } from "@/components/Contact";
 
 export default function Home() {
@@ -23,11 +24,13 @@ export default function Home() {
       <main className="relative">
         <Hero />
         <Ticker />
-        {/* Sections are numbered 01–03 in their own headings; the order is
-            work → about → recognition so the projects lead, as briefed. */}
+        {/* Sections are numbered 01–04 in their own headings; the order is
+            work → about → recognition → archive so the projects lead, as
+            briefed, and the photography closes rather than competes. */}
         <Projects />
         <About />
         <Awards />
+        <Archive />
       </main>
 
       <Contact />

@@ -56,6 +56,23 @@ body {
   color: var(--color-void);
 }
 
+/* Shared frame height for the archive filmstrip. Every frame is this tall and
+   as wide as its own aspect ratio requires, which is what gives the strip its
+   ragged contact-sheet rhythm instead of a uniform grid. */
+:root {
+  --frame-h: 14rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --frame-h: 19rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --frame-h: 23rem;
+  }
+}
+
 /* Thin, dark scrollbar so it disappears into the page. */
 ::-webkit-scrollbar {
   width: 8px;

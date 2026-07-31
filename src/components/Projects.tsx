@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { site } from "@/content/site";
 import { MaskLine, DrawLine, FadeUp } from "./Reveal";
 import { Sigil } from "./Sigil";
+import { Photo } from "./Photo";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -191,11 +192,29 @@ function Row({
                 </dl>
               </div>
 
-              <Sigil
-                id={project.id}
-                size={132}
-                className="hidden text-bone/70 lg:block"
-              />
+              {/*
+                A photograph where one exists, the generated glyph where it
+                doesn't. Both occupy the same slot at the same width, so the
+                expanded row keeps one shape regardless — the projects with
+                evidence get evidence, and the rest don't get a placeholder.
+              */}
+              {project.photo ? (
+                <Photo
+                  src={project.photo.src}
+                  alt={project.photo.alt}
+                  width={project.photo.width}
+                  height={project.photo.height}
+                  caption={project.photo.caption}
+                  sizes="(max-width: 1024px) 100vw, 340px"
+                  className="w-full shrink-0 sm:w-[340px]"
+                />
+              ) : (
+                <Sigil
+                  id={project.id}
+                  size={132}
+                  className="hidden text-bone/70 lg:block"
+                />
+              )}
             </div>
           </motion.div>
         )}

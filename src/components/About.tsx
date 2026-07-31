@@ -3,6 +3,7 @@
 import { site } from "@/content/site";
 import { MaskWords, FadeUp, DrawLine } from "./Reveal";
 import { SectionHead } from "./Projects";
+import { Photo } from "./Photo";
 
 export function About() {
   return (
@@ -19,6 +20,25 @@ export function About() {
           <h3 className="text-2xl leading-[1.15] tracking-[-.02em] sm:text-4xl lg:text-[2.9rem]">
             <MaskWords text={site.about.heading} stagger={0.04} />
           </h3>
+
+          {/*
+            The one portrait on the site, and the first photograph a visitor
+            meets. It sits under the statement rather than beside the prose so
+            the claim and the face read as one unit — and because the left
+            column is otherwise dead space below the heading on desktop.
+          */}
+          <FadeUp delay={0.15}>
+            <Photo
+              src={site.photos.portrait.src}
+              alt={site.photos.portrait.alt}
+              width={site.photos.portrait.width}
+              height={site.photos.portrait.height}
+              caption={site.photos.portrait.caption}
+              index="01"
+              sizes="(max-width: 1024px) 100vw, 420px"
+              className="mt-12 max-w-[420px]"
+            />
+          </FadeUp>
         </div>
 
         {/* Body copy. Substantive text matters here: it's what tells a search

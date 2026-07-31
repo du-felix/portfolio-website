@@ -112,6 +112,90 @@ export const site = {
   },
 
   /**
+   * Photography.
+   *
+   * `width`/`height` are the real pixel dimensions of the exported WebP and are
+   * passed to every <img> so the browser reserves the box before the bytes
+   * land — otherwise each photo shifts the layout as it loads.
+   *
+   * Deliberately none in the hero: it stays type-and-3D only, so the Largest
+   * Contentful Paint element remains the H1 and no image is on the critical
+   * path. Everything here is below the fold and lazy-loaded.
+   */
+  photos: {
+    portrait: {
+      src: "/photos/felix-portrait-stage.webp",
+      width: 1120,
+      height: 1400,
+      alt: "Felix Du presenting Zetlar on stage at Swiss Fintech Week in Zürich",
+      caption: "Pitching Zetlar — Swiss Fintech Week, Zürich",
+    },
+  },
+
+  /**
+   * The archive strip: a horizontal contact sheet of the last two years.
+   * Captions state only what's visibly true in the frame.
+   */
+  archive: [
+    {
+      src: "/photos/swisshacks-win.webp",
+      width: 1600,
+      height: 1067,
+      alt: "Felix Du and the Zetlar team on stage receiving the SwissHacks 2026 winners' certificate",
+      caption: "Winners — SwissHacks 2026",
+    },
+    {
+      src: "/photos/zetlar-pitch.webp",
+      width: 1600,
+      height: 1067,
+      alt: "Zetlar being pitched on the SwissHacks main stage, screen reading 'From a Mexican invoice to institutional yield'",
+      caption: "From a Mexican invoice to institutional yield",
+    },
+    {
+      src: "/photos/point-zero-forum.webp",
+      width: 1200,
+      height: 1600,
+      alt: "Felix Du presenting Zetlar at the Point Zero Forum showcase in Zürich",
+      caption: "Zetlar showcase — Point Zero Forum 2026",
+    },
+    {
+      src: "/photos/starthack-team.webp",
+      width: 1600,
+      height: 1200,
+      alt: "Felix Du with his team at START Hack in St. Gallen",
+      caption: "The team — START Hack, St. Gallen",
+    },
+    {
+      src: "/photos/swisshacks-team.webp",
+      width: 1600,
+      height: 1067,
+      alt: "Felix Du and teammates in SwissHacks shirts between builds",
+      caption: "Between builds — SwissHacks",
+    },
+    {
+      src: "/photos/hackathon-floor.webp",
+      width: 1600,
+      height: 1067,
+      alt: "A hackathon teammate asleep on the floor of the venue mid-build",
+      caption: "Hour thirty-something",
+    },
+    {
+      src: "/photos/stage-panel.webp",
+      width: 1600,
+      height: 1200,
+      alt: "Felix Du on stage with his team answering questions",
+      caption: "Q&A with the team",
+    },
+    {
+      src: "/photos/team-paris.webp",
+      width: 1280,
+      height: 960,
+      alt: "Felix Du with his team in Paris",
+      caption: "The team, Paris",
+    },
+  ],
+
+  /**
    * Technical stack, grouped. Doubles as SEO surface: these are the terms people
    * actually search alongside a name when hiring.
    */
@@ -139,6 +223,7 @@ export const site = {
         "Grondia is a full property management system for campgrounds — bookings, billing, and guest management — that I co-founded and run out of Zürich. I own the technical side: the architecture, the production Django and React stack, and the decisions that are expensive to reverse. In production today with paying Swiss campsites.",
       stack: ["Python", "Django", "PostgreSQL", "React", "TypeScript"],
       links: [{ label: "grondia.com", href: "https://grondia.com" }],
+      photo: null,
       accent: true,
     },
     {
@@ -151,9 +236,16 @@ export const site = {
       // "financing" as the neutral reading. Correct this to whichever term you
       // actually used (factoring? refinancing?), since it's a term of art.
       detail:
-        "A rail for financing invoices on the XRP Ledger, turning trade receivables into a new institutional asset class. We structured them into a bond-like risk profile, with the senior tranche returning 8% per annum. First place overall at SwissHacks 2026.",
+        "A rail for financing invoices on the XRP Ledger, turning trade receivables into a new institutional asset class. We structured them into a bond-like risk profile, with the senior tranche returning 8% per annum. First place overall at SwissHacks 2026, and later shown at the Point Zero Forum showcase in Zürich.",
       stack: ["Python", "XRP Ledger"],
       links: [],
+      photo: {
+        src: "/photos/zetlar-pitch.webp",
+        width: 1600,
+        height: 1067,
+        alt: "Felix Du pitching Zetlar on the SwissHacks main stage",
+        caption: "SwissHacks main stage, Zürich",
+      },
       accent: false,
     },
     {
@@ -166,6 +258,13 @@ export const site = {
         "A medical data migration tool built directly into the value chain of our case partner, ePA-CC GmbH. It transforms messy clinical and patient records into their database format, collapsing a twelve-hour migration into ten minutes. Won our case at START Hack 2026, Switzerland's largest hackathon, and placed top 7 of 176 teams.",
       stack: ["Python", "PostgreSQL", "Data transformation"],
       links: [],
+      photo: {
+        src: "/photos/starthack-team.webp",
+        width: 1600,
+        height: 1200,
+        alt: "Felix Du with his team at START Hack in St. Gallen",
+        caption: "The team — START Hack, St. Gallen",
+      },
       accent: false,
     },
     {
@@ -178,6 +277,7 @@ export const site = {
         "A company brain for SIX Financial Information: a structured data layer sitting beneath the NLP stack to eliminate hallucination and context-window dilution, and to make every answer traceable to the exact word in its source document. Earned an honorable mention and an invitation to pitch to SIX management and stakeholders.",
       stack: ["Python", "Retrieval", "NLP"],
       links: [],
+      photo: null,
       accent: false,
     },
     {
@@ -190,6 +290,7 @@ export const site = {
         "Voice agents for phone-priced commerce. A buyer states what they need, Parley calls suppliers in parallel, negotiates, and returns a binding structured quote that can take a deposit on the spot. Plenty of systems can hold the conversation; the interesting part is closing the loop through to money moving.",
       stack: ["Python", "TypeScript", "Next.js", "Voice"],
       links: [{ label: "Live demo", href: "https://hacknation-kappa.vercel.app" }],
+      photo: null,
       accent: false,
     },
     {
@@ -205,6 +306,7 @@ export const site = {
         { label: "Write-up", href: "https://github.com/du-felix/bell" },
         { label: "Round 2 code", href: "https://github.com/du-felix/runde2" },
       ],
+      photo: null,
       accent: false,
     },
   ],
