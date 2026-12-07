@@ -1,41 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import { site } from "@/content/site";
 import { siteSchema } from "@/lib/schema";
 import "./globals.css";
 
 /* --------------------------------------------------------------------------
-   FONTS
-   Self-hosted at build time by next/font, so there's no third-party request
-   and no layout shift — both of which are Core Web Vitals inputs, which are
-   ranking inputs.
+   No webfonts. Every face the site uses (Times, and the serif fallbacks) ships
+   with the operating system, so there is no font request, no swap, and no
+   layout shift to engineer around.
    -------------------------------------------------------------------------- */
-
-// Display + body. Variable grotesk: tight, Swiss, holds up at 17rem.
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-// The "instrument readout" voice: labels, coordinates, metadata.
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "500"],
-});
-
-// Exactly one accent face, used italic, for a single word at a time. The one
-// warm note in an otherwise mechanical type system.
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-  weight: "400",
-  style: "italic",
-});
 
 /* --------------------------------------------------------------------------
    METADATA
@@ -44,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.seo.title,
-    template: `%s — ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: site.seo.description,
   keywords: [...site.seo.keywords],
@@ -65,7 +37,7 @@ export const metadata: Metadata = {
     lastName: "Du",
     username: "felixdu",
     url: site.url,
-    siteName: `${site.name} — Portfolio`,
+    siteName: `${site.name}, Portfolio`,
     title: site.seo.title,
     description: site.seo.description,
     locale: "en_US",
@@ -74,7 +46,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Felix Du — Computer Science @ ETH Zürich",
+        alt: "Felix Du: Computer Science @ ETH Zürich",
       },
     ],
   },
@@ -102,8 +74,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080A",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -114,15 +86,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${archivo.variable} ${mono.variable} ${serif.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="grain bg-void text-bone antialiased">
-        <a href="#projects" className="skip-link">
-          Skip to projects
-        </a>
+    <html lang="en">
+      <body>
         {children}
         {/*
           Structured data. Inlined in the server-rendered HTML so crawlers see

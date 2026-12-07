@@ -14,7 +14,7 @@ import { site } from "@/content/site";
  *   - `@id` gives the person a stable identifier anchored on this domain, so
  *     every other node can point at it instead of describing a fresh person.
  *   - `sameAs` claims the social profiles. This is the link that lets Google
- *     merge "the Felix Du on LinkedIn" with "the Felix Du on felix-du.com" —
+ *     merge "the Felix Du on LinkedIn" with "the Felix Du on felix-du.com".
  *     without it the two stay separate entities and LinkedIn keeps the slot.
  *   - `alumniOf` / `worksFor` / `award` use real Wikidata-linked organisations
  *     where possible, which disambiguates this Felix Du from every other one.
@@ -39,25 +39,27 @@ export function personSchema() {
     sameAs: site.socials
       .filter((s) => !s.href.startsWith("mailto:"))
       .map((s) => s.href),
-    // Drawn from the real stack rather than generic buzzwords, so the terms
-    // match what someone hiring would actually search alongside the name.
+    // The page no longer prints a tools list: a framework inventory dates fast
+    // and said little about Felix anyway. These terms stay here because
+    // `knowsAbout` is read by crawlers, not visitors, so it costs the page
+    // nothing. Weighted towards what he actually does now, with enough of the
+    // technical vocabulary left to match a recruiter's search.
     knowsAbout: [
-      "Software Engineering",
-      "Computer Science",
-      "Web Development",
-      "Python",
-      "Django",
-      "TypeScript",
-      "React",
-      "PostgreSQL",
-      "Algorithm Design",
-      "Mixed-Integer Programming",
       "Entrepreneurship",
+      "Startups",
+      "Computer Science",
+      "Software Engineering",
+      "Financial Technology",
+      "Decentralized Finance",
+      "Python",
+      "TypeScript",
+      "Algorithm Design",
+      "Competitive Programming",
     ],
     alumniOf: site.education.map((e) => ({
       "@type": "CollegeOrUniversity" as const,
       name: e.school,
-      // Wikidata URI first, then Wikipedia. Both verified to resolve — a
+      // Wikidata URI first, then Wikipedia. Both verified to resolve. A
       // `sameAs` pointing at a 404 is worse than omitting the field, because it
       // asserts an identity that can't be confirmed.
       ...(e.school === "ETH Zürich"
@@ -76,7 +78,7 @@ export function personSchema() {
       description: `Grondia is ${site.company.what}.`,
     },
     // The Studienstiftung is a standing affiliation, not a one-off award, and
-    // it's a well-known German entity — a useful disambiguating signal.
+    // it's a well-known German entity, a useful disambiguating signal.
     affiliation: {
       "@type": "Organization",
       name: site.fellowship.name,
@@ -95,7 +97,7 @@ export function personSchema() {
       { "@type": "Language", name: "English" },
       { "@type": "Language", name: "Chinese" },
     ],
-    award: site.awards.map((a) => `${a.title} — ${a.event}`),
+    award: site.awards.map((a) => `${a.title}, ${a.event}`),
   };
 }
 
@@ -108,7 +110,7 @@ export function siteSchema() {
         "@type": "WebSite",
         "@id": `${site.url}/#website`,
         url: site.url,
-        name: `${site.name} — Portfolio`,
+        name: `${site.name}, Portfolio`,
         description: site.seo.description,
         inLanguage: "en",
         // The site is *about* and *published by* the person. Both links matter.

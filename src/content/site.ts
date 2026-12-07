@@ -2,8 +2,8 @@
  * SINGLE SOURCE OF TRUTH for all site content.
  *
  * Everything the visitor reads lives here. Edit this file, nothing else, to
- * change copy. Items marked `// TODO(felix)` are things I could not verify —
- * check them before the domain goes live.
+ * change copy. Items marked `// TODO(felix)` are things I could not verify.
+ * Check them before the domain goes live.
  *
  * Content sourced from CV_FelixDu_microagi.pdf and the github.com/du-felix
  * profile README. Where the two disagreed, the README won (it's newer), except
@@ -21,14 +21,14 @@ export const site = {
   company: {
     name: "Grondia",
     url: "https://grondia.com",
-    what: "the operating system for Swiss campsites",
+    what: "the operating system for campgrounds",
   },
 
   // ---------------------------------------------------------------------------
   // SEO
   // ---------------------------------------------------------------------------
   seo: {
-    title: "Felix Du — Computer Science @ ETH Zürich",
+    title: "Felix Du: Computer Science @ ETH Zürich",
     /**
      * ~155 chars, leading with the exact name so Google bolds the query term in
      * the result snippet.
@@ -68,47 +68,16 @@ export const site = {
   ],
 
   // ---------------------------------------------------------------------------
-  // Hero
-  // ---------------------------------------------------------------------------
-  hero: {
-    lines: ["FELIX", "DU"],
-    meta: [
-      ["ROLE", "CS @ ETH Zürich"],
-      ["BUILDING", "Grondia"],
-      ["BASED", "Zürich, CH"],
-      ["STATUS", "Open to collaborate"],
-    ] as [string, string][],
-  },
-
-  // ---------------------------------------------------------------------------
-  // Scrolling credential ticker
-  // ---------------------------------------------------------------------------
-  ticker: [
-    "WINNER — SWISSHACKS 2026",
-    "CASE WINNER — START HACK 2026",
-    "SCHOLAR — STUDIENSTIFTUNG DES DEUTSCHEN VOLKES",
-    "HONORABLE MENTION — START HACK TOUR ZURICH",
-    "FINALIST — BUNDESWETTBEWERB INFORMATIK",
-    "CO-FOUNDER — GRONDIA",
-    "COMPUTER SCIENCE — ETH ZÜRICH",
-  ],
-
-  // ---------------------------------------------------------------------------
   // About
   // ---------------------------------------------------------------------------
   about: {
-    heading: "I build things that survive contact with real users.",
+    /** Felix's own words, verbatim. Do not polish them. */
     body: [
-      "I'm Felix Du, a Computer Science student at ETH Zürich and co-founder of Grondia — the operating system for Swiss campsites. My work sits where systems thinking meets shipping speed: I like problems that need a real architecture and a working demo in the same week.",
-      // TODO(felix): rewrite this paragraph in your own voice if you want. It's
-      // the most-read text on the site and the strongest SEO signal after the H1.
-      "Before Grondia I came up through algorithms competitions — approximation methods for NP-hard problems, mixed-integer programming, the kind of thing that teaches you what's actually hard. That background shows up under pressure: first place at SwissHacks 2026, a case win at START Hack 2026, and an honorable mention at START Hack Tour Zurich. I'm supported by the Studienstiftung des deutschen Volkes, and I mostly write Python, Django, and TypeScript.",
+      "I'm Felix, co-founder of Grondia and a Computer Science student at ETH Zürich. The background is technical, but these days I work mostly on the business side. Startups are where my interest and most of my attention now sit.",
+      "I came up through competitive programming and algorithm competitions. That is where the technical side comes from, and it is still how I approach a problem.",
+      "I compete in hackathons whenever I have enough time. The record is below.",
+      "Finance, markets and the economy are a particular interest, and I like to dabble in DeFi ideas.",
     ],
-    stats: [
-      ["01", "Company co-founded"],
-      ["05", "Competition distinctions"],
-      ["03", "Languages spoken"],
-    ] as [string, string][],
   },
 
   /**
@@ -116,11 +85,10 @@ export const site = {
    *
    * `width`/`height` are the real pixel dimensions of the exported WebP and are
    * passed to every <img> so the browser reserves the box before the bytes
-   * land — otherwise each photo shifts the layout as it loads.
+   * land. Otherwise each photo shifts the layout as it loads.
    *
-   * Deliberately none in the hero: it stays type-and-3D only, so the Largest
-   * Contentful Paint element remains the H1 and no image is on the critical
-   * path. Everything here is below the fold and lazy-loaded.
+   * None of them sit above the fold, so the Largest Contentful Paint element
+   * stays the H1 and no image is on the critical path. All lazy-loaded.
    */
   photos: {
     portrait: {
@@ -128,7 +96,7 @@ export const site = {
       width: 1120,
       height: 1400,
       alt: "Felix Du presenting Zetlar on stage at Swiss Fintech Week in Zürich",
-      caption: "Pitching Zetlar — Swiss Fintech Week, Zürich",
+      caption: "Pitching Zetlar at Swiss Fintech Week, Zürich",
     },
   },
 
@@ -142,7 +110,7 @@ export const site = {
       width: 1600,
       height: 1067,
       alt: "Felix Du and the Zetlar team on stage receiving the SwissHacks 2026 winners' certificate",
-      caption: "Winners — SwissHacks 2026",
+      caption: "Winners, SwissHacks 2026",
     },
     {
       src: "/photos/zetlar-pitch.webp",
@@ -156,21 +124,21 @@ export const site = {
       width: 1200,
       height: 1600,
       alt: "Felix Du presenting Zetlar at the Point Zero Forum showcase in Zürich",
-      caption: "Zetlar showcase — Point Zero Forum 2026",
+      caption: "Zetlar showcase, Point Zero Forum 2026",
     },
     {
       src: "/photos/starthack-team.webp",
       width: 1600,
       height: 1200,
       alt: "Felix Du with his team at START Hack in St. Gallen",
-      caption: "The team — START Hack, St. Gallen",
+      caption: "The team at START Hack, St. Gallen",
     },
     {
       src: "/photos/swisshacks-team.webp",
       width: 1600,
       height: 1067,
       alt: "Felix Du and teammates in SwissHacks shirts between builds",
-      caption: "Between builds — SwissHacks",
+      caption: "Between builds, SwissHacks",
     },
     {
       src: "/photos/hackathon-floor.webp",
@@ -195,32 +163,25 @@ export const site = {
     },
   ],
 
-  /**
-   * Technical stack, grouped. Doubles as SEO surface: these are the terms people
-   * actually search alongside a name when hiring.
-   */
-  stack: [
-    ["Languages", ["Python", "TypeScript", "C++", "Java", "SQL", "Bash"]],
-    ["Frameworks", ["Django", "React", "Next.js", "Astro", "REST / FastAPI"]],
-    ["Data", ["PostgreSQL", "MySQL", "Redis", "Data transformation"]],
-    ["Methods", ["Algorithm design", "MIP modelling", "NP-hard approximation"]],
-  ] as [string, string[]][],
-
   // ---------------------------------------------------------------------------
-  // Projects — the spine of the site.
+  // Projects: the spine of the site.
   //
-  // Most of the underlying repos are private, so only projects with a genuinely
-  // public URL carry a link. A 404 on a portfolio is worse than no link.
+  // The first link in `links` is the project's home and renders on the title;
+  // anything after it is listed underneath. Only genuinely public URLs belong
+  // here: a 404 on a portfolio is worse than no link, and a private repo is a
+  // 404 to everyone who isn't signed in as Felix. Checked 2026-12-08.
   // ---------------------------------------------------------------------------
   projects: [
     {
       id: "grondia",
       title: "Grondia",
-      blurb: "The operating system for Swiss campsites.",
-      year: "2026 —",
+      blurb: "The operating system for campgrounds.",
+      year: "Since June 2026",
       role: "Co-founder",
+      // Felix's own words, verbatim. The ARR figure is a public commitment he
+      // asked for: see the note in README.md.
       detail:
-        "Grondia is a full property management system for campgrounds — bookings, billing, and guest management — that I co-founded and run out of Zürich. I own the technical side: the architecture, the production Django and React stack, and the decisions that are expensive to reverse. In production today with paying Swiss campsites.",
+        "Grondia is the operating system for campgrounds. Founded June 2026, we're deployed in 5 countries. We're scaling to 1M ARR to EOY 2027.",
       stack: ["Python", "Django", "PostgreSQL", "React", "TypeScript"],
       links: [{ label: "grondia.com", href: "https://grondia.com" }],
       photo: null,
@@ -230,15 +191,19 @@ export const site = {
       id: "zetlar",
       title: "Zetlar",
       blurb: "Winner, SwissHacks 2026.",
-      year: "2026",
+      // Months here come from each repo's own commit history, not memory.
+      // Zetlar: 19-21 June 2026.
+      year: "June 2026",
       role: "Winner",
-      // TODO(felix): your README says "invoice refactoring" — I've written
-      // "financing" as the neutral reading. Correct this to whichever term you
-      // actually used (factoring? refinancing?), since it's a term of art.
+      // Wording follows the repo's own README ("underwriting engine for
+      // export receivables"), which settles the old factoring/financing
+      // ambiguity without guessing at a term of art.
       detail:
-        "A rail for financing invoices on the XRP Ledger, turning trade receivables into a new institutional asset class. We structured them into a bond-like risk profile, with the senior tranche returning 8% per annum. First place overall at SwissHacks 2026, and later shown at the Point Zero Forum showcase in Zürich.",
-      stack: ["Python", "XRP Ledger"],
-      links: [],
+        "An underwriting engine for export receivables, funded and traded on the XRP Ledger's lending protocol. We priced the receivables and structured them into a bond-like risk profile, with the senior tranche at 8% per annum. First place overall at SwissHacks 2026, and later shown at the Point Zero Forum in Zürich and at Swiss Fintech Week 2026.",
+      stack: ["Python", "XRP Ledger", "Crypto", "Stablecoins"],
+      links: [
+        { label: "Repo", href: "https://github.com/du-felix/zetlar-swisshacks" },
+      ],
       photo: {
         src: "/photos/zetlar-pitch.webp",
         width: 1600,
@@ -251,19 +216,25 @@ export const site = {
     {
       id: "epa-flow",
       title: "EPA FLOW",
-      blurb: "Case winner, START Hack 2026 — top 7 of 176 teams.",
-      year: "2026",
+      blurb: "Case winner, START Hack 2026: top 7 of 176 teams.",
+      // 18-20 March 2026.
+      year: "March 2026",
       role: "Case Winner",
       detail:
-        "A medical data migration tool built directly into the value chain of our case partner, ePA-CC GmbH. It transforms messy clinical and patient records into their database format, collapsing a twelve-hour migration into ten minutes. Won our case at START Hack 2026, Switzerland's largest hackathon, and placed top 7 of 176 teams.",
+        "A data migration tool for our case partner, ePA-CC GmbH. It converts messy clinical and patient records into their database format and cuts a twelve-hour migration to ten minutes. Won our case at START Hack 2026, Switzerland's largest hackathon, and placed top 7 of 176 teams. We implemented it with ePA-CC after the hackathon.",
       stack: ["Python", "PostgreSQL", "Data transformation"],
-      links: [],
+      links: [
+        {
+          label: "Repo",
+          href: "https://github.com/du-felix/epaFLOW-starthack2026",
+        },
+      ],
       photo: {
         src: "/photos/starthack-team.webp",
         width: 1600,
         height: 1200,
         alt: "Felix Du with his team at START Hack in St. Gallen",
-        caption: "The team — START Hack, St. Gallen",
+        caption: "The team at START Hack, St. Gallen",
       },
       accent: false,
     },
@@ -274,22 +245,26 @@ export const site = {
       year: "2026",
       role: "Honorable Mention",
       detail:
-        "A company brain for SIX Financial Information: a structured data layer sitting beneath the NLP stack to eliminate hallucination and context-window dilution, and to make every answer traceable to the exact word in its source document. Earned an honorable mention and an invitation to pitch to SIX management and stakeholders.",
+        "A structured data layer under the NLP stack at SIX Financial Information, built to cut hallucination and context-window dilution and to make every answer traceable to the exact word in its source document. Honorable mention, and an invitation to pitch to SIX management and stakeholders.",
       stack: ["Python", "Retrieval", "NLP"],
       links: [],
       photo: null,
       accent: false,
     },
     {
-      id: "parley",
-      title: "Parley",
-      blurb: "Voice agents that negotiate B2B purchases — and close them.",
-      year: "2026",
+      id: "haggoria",
+      title: "Haggoria",
+      blurb: "Voice agents that negotiate B2B purchases and take payment.",
+      // 18-22 July 2026.
+      year: "Since July 2026",
       role: "Building",
       detail:
-        "Voice agents for phone-priced commerce. A buyer states what they need, Parley calls suppliers in parallel, negotiates, and returns a binding structured quote that can take a deposit on the spot. Plenty of systems can hold the conversation; the interesting part is closing the loop through to money moving.",
+        "Voice agents for B2B purchases that get priced over the phone. A buyer states what they need, Haggoria calls suppliers in parallel, negotiates, and returns a binding structured quote that can take a deposit on the spot.",
       stack: ["Python", "TypeScript", "Next.js", "Voice"],
-      links: [{ label: "Live demo", href: "https://hacknation-kappa.vercel.app" }],
+      links: [
+        { label: "Repo", href: "https://github.com/du-felix/haggora-hacknation" },
+        { label: "Live demo", href: "https://hacknation-kappa.vercel.app" },
+      ],
       photo: null,
       accent: false,
     },
@@ -297,14 +272,20 @@ export const site = {
       id: "np-hard",
       title: "NP-Hard Approximation",
       blurb: "Finalist, German National Computer Science Competition.",
-      year: "2025",
+      // TODO(felix): the thesis repo's only commit is 4 January 2025, which is
+      // when it was uploaded. Correct this if the work ran later.
+      year: "January 2025",
       role: "Top 29 in Germany",
       detail:
         "Approximation algorithms for NP-hard packing problems, modelled as mixed-integer programs. Placed top 29 in Germany in the 42nd Bundeswettbewerb Informatik, and submitted the work as my Abitur research project (besondere Lernleistung).",
       stack: ["C++", "Python", "MIP modelling"],
+      // `bell` now redirects here, and the old `runde2` link was dropped
+      // because that repo is private: it 404s for every visitor.
       links: [
-        { label: "Write-up", href: "https://github.com/du-felix/bell" },
-        { label: "Round 2 code", href: "https://github.com/du-felix/runde2" },
+        {
+          label: "Repo",
+          href: "https://github.com/du-felix/high-school-thesis",
+        },
       ],
       photo: null,
       accent: false,
@@ -319,19 +300,19 @@ export const site = {
       year: "2026",
       title: "Winner",
       event: "SwissHacks 2026",
-      note: "First place overall — Zetlar",
+      note: "First place overall, Zetlar",
     },
     {
       year: "2026",
       title: "Case Winner",
       event: "START Hack 2026",
-      note: "Top 7 of 176 teams — St. Gallen",
+      note: "Top 7 of 176 teams, St. Gallen",
     },
     {
       year: "2026",
       title: "Honorable Mention",
       event: "START Hack Tour Zurich",
-      note: "SIX Financial Information — Zürich",
+      note: "SIX Financial Information, Zürich",
     },
     {
       // TODO(felix): confirm your year of admission to the Studienstiftung.
@@ -344,7 +325,7 @@ export const site = {
       year: "2025",
       title: "Finalist",
       event: "Bundeswettbewerb Informatik",
-      note: "Top 29 in Germany — 42nd edition",
+      note: "Top 29 in Germany, 42nd edition",
     },
     {
       year: "2025",
@@ -359,13 +340,13 @@ export const site = {
     {
       degree: "BSc Computer Science",
       school: "ETH Zürich",
-      period: "2025 — 2028",
+      period: "2025-2028",
       note: "Swiss Federal Institute of Technology",
     },
     {
-      degree: "Abitur — grade 1.1",
+      degree: "Abitur",
       school: "Sankt Afra",
-      period: "2021 — 2025",
+      period: "2021-2025",
       note: "Saxon state boarding school for highly gifted students",
     },
   ],
@@ -375,18 +356,18 @@ export const site = {
     name: "Studienstiftung des deutschen Volkes",
     // "German National Academic Foundation" is the English name Wikidata uses
     // for this body (Q283181), so it's the version most likely to be recognised.
-    note: "German National Academic Foundation — admitted by nomination and multi-stage selection",
+    note: "German National Academic Foundation",
   },
 
   languages: [
-    ["German", "Native — C2"],
-    ["English", "Business fluent — C1"],
-    ["Chinese", "Conversational — B1/B2"],
+    ["German", "Native, C2"],
+    ["English", "Business fluent, C1"],
+    ["Chinese", "Conversational, B1/B2"],
   ] as [string, string][],
 
   contactSection: {
     heading: "Let's build something.",
-    body: "Open to internships, collaborations, and hackathon teams that intend to win.",
+    body: "Open to collaboration.",
   },
 } as const;
 
